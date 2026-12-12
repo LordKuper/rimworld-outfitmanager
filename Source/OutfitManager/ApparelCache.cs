@@ -20,7 +20,7 @@ internal class ApparelCache : ThingCache
     ///     Initializes a new instance of the <see cref="ApparelCache" /> class.
     /// </summary>
     /// <param name="apparel">The apparel item to cache.</param>
-    public ApparelCache(Apparel apparel) : base(apparel, RimWorldTime.HoursInQuadrum)
+    public ApparelCache(Thing apparel) : base(apparel, RimWorldTime.HoursInQuadrum)
     {
     }
 
@@ -40,7 +40,7 @@ internal class ApparelCache : ThingCache
     /// </returns>
     private float GetWorkTypeScore(string workTypeDefName)
     {
-        var score = _workTypeScores.TryGetValue(workTypeDefName, out var cached) ? cached : 0f;
+        var score = _workTypeScores.GetValueOrDefault(workTypeDefName);
 #if DEBUG
         Logger.LogMessage(
             $"Work type score for '{Thing.LabelCapNoCount}' ({Thing.def?.defName}) and work type '{workTypeDefName}' = {score:F2}");
