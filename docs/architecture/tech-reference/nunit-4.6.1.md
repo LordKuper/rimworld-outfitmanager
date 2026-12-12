@@ -7,6 +7,8 @@ responsibility:
 
 # NUnit @ 4.6.1
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://docs.nunit.org/
 - Breaking changes (4.0): https://docs.nunit.org/articles/nunit/release-notes/breaking-changes.html

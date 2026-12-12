@@ -7,6 +7,8 @@ responsibility:
 
 # C# (`LangVersion latest`) @ net48
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://learn.microsoft.com/dotnet/csharp/
 - Last verified: 2026-06-07 (reconciled to as-built post-migration)

@@ -7,6 +7,8 @@ responsibility:
 
 # Microsoft.NET.Test.Sdk @ 18.6.0
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://learn.microsoft.com/dotnet/core/testing/
 - Last verified: 2026-06-07

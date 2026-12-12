@@ -7,6 +7,8 @@ responsibility:
 
 # LordKuper.Common @ 1.6 (upstream shared library; local sibling repo)
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Local upstream repo: `..\..\rimworld-common` (sibling working copy; the authoritative source). Steam Workshop id 3531352422.
 - Last verified: 2026-06-07 (re-verified against the as-built post-migration call sites)

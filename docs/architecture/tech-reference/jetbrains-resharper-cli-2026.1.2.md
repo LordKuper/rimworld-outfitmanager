@@ -7,6 +7,8 @@ responsibility:
 
 # JetBrains ReSharper Global Tools (`jb`) @ 2026.1.2
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://www.jetbrains.com/help/resharper/InspectCode.html and https://www.jetbrains.com/help/resharper/CleanupCode.html
 - Last verified: 2026-06-07

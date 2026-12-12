@@ -51,3 +51,21 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - **Affected docs**: sprint.md AC-6, plan.md Task 3.
 
 - 2026-12-13 — isolated RimWorld 1.7.5028 rev893 launched from a temporary copy with a separate savedata folder and explicit mod list; Harmony 3.0.0-rc.11, Common 1.7.0.0 and Outfit Manager 1.7.0.0 initialized; log reports scoring patch APPLIED. Headless startup logged a UnityStubs DrawTexture warning; process was stopped after initialization. This does not verify child behavior.
+
+## 2026-12-13 — Run child scenario after remaining work
+
+- **Decision**: The user directed completion of the other sprint work and checks before checking child apparel in game. AC-6 remains in scope.
+- **Rationale**: Explicit user sequencing instruction.
+- **Affected docs**: plan.md
+
+- 2026-12-13 — route Task 4: escalated, dispatch HEAD 754b2a8f26608ca3dde4a8c0fb67918c7364d0f7
+
+- 2026-12-13 — route impl-test entry 1: standard, dispatch HEAD 754b2a8f26608ca3dde4a8c0fb67918c7364d0f7; user-directed early stub work before child gameplay
+
+## 2026-12-13 — Dependency inventory
+
+- **Decision**: Use .NET SDK 10.0.405, SDK analyzers, Harmony 3.0.0-rc.11, NUnit 5.0.0, NUnit3TestAdapter 6.4.0, Test SDK 18.13.0, AwesomeAssertions 9.6.0 and coverlet collector 10.1.1; inspect with ReSharper CLT 2026.3.1.
+- **Rationale**: Current direct packages and compatible .NET 10 toolchain were checked against NuGet and upstream; all direct package licenses are MIT or Apache-2.0. Keep ApplicationInsights 2.23.0, DependencyModel 8.0.2 and AdapterUtilities 18.12.0 as requested by upstream adapter dependencies rather than forcing unverified newer transitive versions. NuGet vulnerability audit reported none.
+- **Affected docs**: README.md, docs/architecture/tech-reference/, Source projects.
+
+- 2026-12-13 — actual RimWorld runtime 10.0.15-waylithclr.dev; Harmony Workshop rc.11 hash 14F05294C3D35EA3E45B15E73DE5ADA2E5FFE61C6A867DCEFD07DADCEA517981 matches NuGet; local Common 1.7 SHA256 8FFF38F920B7CE2349C22DC080C13AEC7A57813500988D8082D70AD254D623C5. Workshop Common currently advertises only 1.5/1.6; README describes alternative. No optional Outfit Manager integrations were found.

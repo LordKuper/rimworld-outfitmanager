@@ -7,6 +7,8 @@ responsibility:
 
 # .NET SDK @ 10.0.300
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://learn.microsoft.com/dotnet/core/releases-and-support
 - Last verified: 2026-06-07
