@@ -1,21 +1,22 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using LordKuper.Common;
+using RimWorld;
 using Verse;
 
 namespace LordKuper.OutfitManager.Tests;
 
 /// <summary>
-///     Unit tests for <see cref="WorkTypeHelper" /> work-type weight normalization logic.
-///     Tests that call <see cref="WorkTypeHelper.NormalizeWorkTypeWeights" /> directly exercise the pure
-///     math (no Pawn, no DefDatabase) and run as real [Test]s.
-///     Tests that exercise the public <see cref="WorkTypeHelper.GetNormalizedWorkTypeWeights(Pawn)" />
-///     overload require a live RimWorld Pawn + workSettings context and remain [Ignore] until
-///     in-game verification infrastructure is available.
+///     Tests work-type selection and weight normalization.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
 public class WorkTypeHelperTests : StateIsolationTestBase
 {
+    private readonly List<WorkTypeDef> _workTypes = [];
+
     // -------------------------------------------------------------------------
     // NormalizeWorkTypeWeights — pure-math tests (no Pawn / no DefDatabase)
     // -------------------------------------------------------------------------
@@ -104,46 +105,136 @@ public class WorkTypeHelperTests : StateIsolationTestBase
         result["HighPriority"].Should().BeGreaterThan(result["LowPriority"]);
     }
 
-    // -------------------------------------------------------------------------
-    // GetNormalizedWorkTypeWeights(Pawn) — deferred: requires live game context
-    // -------------------------------------------------------------------------
-
     /// <summary>
-    ///     When a pawn has null workSettings, GetNormalizedWorkTypeWeights returns an empty dictionary.
-    ///     IGNORED: requires a live RimWorld Pawn with workSettings context.
-    ///     TODO(sprint-001): enable once in-game verification infrastructure is available.
+    ///     A pawn without a work tracker contributes no work type weights.
     /// </summary>
     [Test]
-    [Ignore("Requires live RimWorld Pawn + workSettings context; cannot construct Pawn without a running game")]
     public void GetNormalizedWorkTypeWeights_WithNullWorkSettings_ReturnsEmpty()
     {
-        // Expected: empty result when pawn.workSettings is null.
-        // Coverage: null workSettings guard in GetNormalizedWorkTypeWeights.
+        var pawn = new Pawn();
+
+        var weights = WorkTypeHelper.GetNormalizedWorkTypeWeights(pawn);
+
+        weights.Should().BeEmpty();
     }
 
     /// <summary>
-    ///     When a pawn has no active work types with matching rules, GetNormalizedWorkTypeWeights returns empty.
-    ///     IGNORED: requires live RimWorld context.
-    ///     TODO(sprint-001): enable once in-game verification infrastructure is available.
+    ///     An inactive work type contributes no weight even when it has a scoring rule.
     /// </summary>
     [Test]
-    [Ignore("Requires live RimWorld Pawn context; cannot construct Pawn without a running game")]
     public void GetNormalizedWorkTypeWeights_WithNoActiveWorkTypes_ReturnsEmpty()
     {
-        // Expected: empty result when no work types pass the rule+StatWeights filter.
-        // Coverage: NormalizeWorkTypeWeights called with an empty map → early return.
+        PrepareRules();
+        var workType = AddWorkType("InactiveWork");
+        AddWeightedRule(workType);
+        var pawn = CreatePawn();
+
+        var weights = WorkTypeHelper.GetNormalizedWorkTypeWeights(pawn);
+
+        weights.Should().BeEmpty();
     }
 
     /// <summary>
-    ///     When a work type has no matching rule or empty stat weights, it is excluded from the result.
-    ///     IGNORED: requires live RimWorld context.
-    ///     TODO(sprint-001): enable once in-game verification infrastructure is available.
+    ///     An active work type without usable stat weights does not dilute an eligible type.
     /// </summary>
-    [Test]
-    [Ignore("Requires live RimWorld Pawn context; cannot construct Pawn without a running game")]
-    public void GetNormalizedWorkTypeWeights_WithNoRulesForWorkType_ExcludesWorkType()
+    [TestCase(false)]
+    [TestCase(true)]
+    public void GetNormalizedWorkTypeWeights_WithNoWeightedRule_ExcludesWorkType(bool hasEmptyRule)
     {
-        // Expected: work types with null rules or empty StatWeights are filtered out before normalization.
-        // Coverage: rule.StatWeights.Any() guard in GetNormalizedWorkTypeWeights.
+        PrepareRules();
+        var eligible = AddWorkType("EligibleWork");
+        var excluded = AddWorkType("ExcludedWork");
+        AddWeightedRule(eligible);
+        if (hasEmptyRule)
+        {
+            ((List<WorkTypeThingRule>)Settings.WorkTypeRules).Add(new WorkTypeThingRule(excluded.defName));
+        }
+        var pawn = CreatePawn(eligible, excluded);
+
+        var savedGame = Current.Game;
+        try
+        {
+            Current.Game = CreateGameWithPlaySettings();
+            var weights = WorkTypeHelper.GetNormalizedWorkTypeWeights(pawn);
+
+            weights.Should().ContainSingle().Which.Should().Be(new KeyValuePair<string, float>(eligible.defName, 1f));
+        }
+        finally
+        {
+            Current.Game = savedGame;
+        }
+    }
+
+    private static void PrepareRules()
+    {
+        typeof(Settings).GetField("_isInitialized", BindingFlags.Static | BindingFlags.NonPublic)!
+            .SetValue(null, true);
+        ((List<WorkTypeThingRule>)Settings.WorkTypeRules).Clear();
+    }
+
+    /// <summary>
+    ///     Removes the work definitions registered by the test.
+    /// </summary>
+    [TearDown]
+    public void RemoveTestWorkTypes()
+    {
+        foreach (var workType in _workTypes)
+        {
+            DefDatabase<WorkTypeDef>.AllDefsListForReading.Remove(workType);
+        }
+
+        _workTypes.Clear();
+    }
+
+    /// <summary>
+    ///     Makes a work type enumerable and indexable without registering a named game definition.
+    /// </summary>
+    private WorkTypeDef AddWorkType(string name)
+    {
+        var defs = DefDatabase<WorkTypeDef>.AllDefsListForReading;
+        var workType = new WorkTypeDef { defName = name, index = (ushort)defs.Count };
+        defs.Add(workType);
+        _workTypes.Add(workType);
+        return workType;
+    }
+
+    private static void AddWeightedRule(WorkTypeDef workType)
+    {
+        var rule = new WorkTypeThingRule(workType.defName);
+        rule.SetStatWeight(new StatDef { defName = "ApparelTestStat" }, 1f);
+        ((List<WorkTypeThingRule>)Settings.WorkTypeRules).Add(rule);
+    }
+
+    /// <summary>
+    ///     Provides priority settings without starting the game systems that require loaded definitions.
+    /// </summary>
+    private static Game CreateGameWithPlaySettings()
+    {
+        var game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+        game.playSettings = new PlaySettings();
+        return game;
+    }
+
+    /// <summary>
+    ///     Seeds the work tracker without invoking gameplay notifications on a pawn outside a map.
+    /// </summary>
+    private static Pawn CreatePawn(params WorkTypeDef[] activeWork)
+    {
+        var pawn = new Pawn
+        {
+            Name = new NameSingle("Apparel tester"),
+            def = new ThingDef { race = new RaceProperties { intelligence = Intelligence.Humanlike } }
+        };
+        var tracker = new Pawn_WorkSettings(pawn);
+        var priorities = new DefMap<WorkTypeDef, int>();
+        foreach (var workType in activeWork)
+        {
+            priorities[workType] = Pawn_WorkSettings.DefaultPriority;
+        }
+
+        typeof(Pawn_WorkSettings).GetField("priorities", BindingFlags.Instance | BindingFlags.NonPublic)!
+            .SetValue(tracker, priorities);
+        pawn.workSettings = tracker;
+        return pawn;
     }
 }
