@@ -99,12 +99,6 @@ public abstract class StateIsolationTestBase
                 }
             }
         }
-        else if (value is ConditionalWeakTable<Apparel, ApparelCache>)
-        {
-            // ConditionalWeakTable cannot be cloned; we reset it to empty on restore
-            snapshotValue = "ConditionalWeakTable";
-        }
-
         _stateSnapshot[fieldName] = (fieldType, snapshotValue);
     }
 
@@ -117,11 +111,10 @@ public abstract class StateIsolationTestBase
         var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
         if (field == null) return false;
 
-        if (snapshotValue is "ConditionalWeakTable")
+        if (snapshotValue is ConditionalWeakTable<Apparel, ApparelCache> cache)
         {
-            // ConditionalWeakTable cannot be restored; create a fresh one
-            var cwt = Activator.CreateInstance(fieldType)!;
-            field.SetValue(null, cwt);
+            // .NET does not allow reassigning the static readonly cache after initialization.
+            cache.Clear();
         }
         else if (fieldType.IsGenericType && fieldType.GetGenericTypeDefinition() == typeof(List<>))
         {
