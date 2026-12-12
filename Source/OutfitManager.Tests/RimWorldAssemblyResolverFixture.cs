@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -7,6 +8,8 @@ using System.Reflection;
 ///     Resolves additional RimWorld dependencies from the game directory while NUnit runs tests.
 /// </summary>
 [SetUpFixture]
+[SuppressMessage("ReSharper", "CheckNamespace",
+    Justification = "NUnit applies this setup to all test namespaces when the fixture is in the global namespace.")]
 public class RimWorldAssemblyResolverFixture
 {
     /// <summary>

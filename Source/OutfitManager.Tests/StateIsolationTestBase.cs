@@ -61,8 +61,10 @@ public abstract class StateIsolationTestBase
     public void RestoreState()
     {
         foreach (var entry in _stateSnapshot)
+        {
             if (!RestoreField(typeof(ApparelScoring), entry.Key, entry.Value.FieldType, entry.Value.Value))
                 RestoreField(typeof(Settings), entry.Key, entry.Value.FieldType, entry.Value.Value);
+        }
     }
 
     /// <summary>
@@ -93,7 +95,10 @@ public abstract class StateIsolationTestBase
                 var clonedList = Activator.CreateInstance(fieldType);
                 if (clonedList is IList clonedIList)
                 {
-                    foreach (var item in sourceList) clonedIList.Add(item);
+                    foreach (var item in sourceList)
+                    {
+                        clonedIList.Add(item);
+                    }
 
                     snapshotValue = clonedIList;
                 }
@@ -106,7 +111,7 @@ public abstract class StateIsolationTestBase
     ///     Restores a static field to its snapshotted value.
     ///     Returns true if the field was restored, false if it doesn't exist on the target type.
     /// </summary>
-    private bool RestoreField(Type type, string fieldName, Type fieldType, object? snapshotValue)
+    private static bool RestoreField(Type type, string fieldName, Type fieldType, object? snapshotValue)
     {
         var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
         if (field == null) return false;
@@ -123,7 +128,10 @@ public abstract class StateIsolationTestBase
             if (currentValue is IList currentList && snapshotValue is IList snapshotList)
             {
                 currentList.Clear();
-                foreach (var item in snapshotList) currentList.Add(item);
+                foreach (var item in snapshotList)
+                {
+                    currentList.Add(item);
+                }
             }
         }
         else
