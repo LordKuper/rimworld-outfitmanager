@@ -1,0 +1,87 @@
+{
+  "sprint_id": "002-rimworld-17-update",
+  "branch": "sprint/002-rimworld-17-update",
+  "phase": "impl",
+  "workflow": "lite",
+  "documents": {
+    "audit": true,
+    "prd": true,
+    "ux_spec": false,
+    "design_system": false,
+    "adr": true,
+    "c4": false
+  },
+  "mockup_format": "none",
+  "cleanup": true,
+  "user_gates": "adaptive",
+  "gate_decisions": [
+    {
+      "gate": "workflow",
+      "decision_actor": "user",
+      "reason": "Explicit Lite selection",
+      "evidence": "User requested lite",
+      "artifact_revision": "scope"
+    },
+    {
+      "gate": "approach choice",
+      "decision_actor": "user",
+      "reason": "Keep existing builds for older versions and build 1.7 natively",
+      "evidence": "User reply 2026-12-13",
+      "artifact_revision": "research.md"
+    },
+    {
+      "gate": "scope",
+      "decision_actor": "user",
+      "reason": "Accepted proposed criteria and included issue #2 and three due test stubs",
+      "evidence": "User answers 2026-12-13",
+      "artifact_revision": "sprint.md"
+    },
+    {
+      "gate": "audit",
+      "decision_actor": "orchestrator",
+      "reason": "Adaptive handoff: accepted scope, surveyed touched source, tests, game and relevant documentation; no unresolved canonical contradiction",
+      "evidence": "audit.md; explicit user scope and issue/stub decisions",
+      "artifact_revision": "audit.md"
+    },
+    {
+      "gate": "plan baseline build exception",
+      "decision_actor": "user",
+      "reason": "User explicitly instructed continuing despite failed baseline build because 1.6 references are unavailable; preserve older builds",
+      "evidence": "User reply 2026-12-13",
+      "artifact_revision": "plan.md"
+    },
+    {
+      "gate": "plan",
+      "decision_actor": "orchestrator",
+      "reason": "Adaptive acceptance: tasks map all accepted criteria and user explicitly accepted baseline-build exception; actual 1.7 build and tests remain required",
+      "evidence": "plan.md; research.md; explicit user 2026-12-13",
+      "artifact_revision": "plan.md"
+    }
+  ],
+  "task_routing": {},
+  "skipped_phases": [],
+  "reviews": {
+    "design": {
+      "iteration": 0,
+      "verdicts": {},
+      "latched": {}
+    },
+    "impl": {
+      "wave": 1,
+      "waves": [
+        {
+          "iteration": 0,
+          "verdicts": {},
+          "iteration_heads": {},
+          "latched": {}
+        }
+      ]
+    }
+  },
+  "created_at": "2026-12-12T20:33:48.426143+00:00",
+  "updated_at": "2026-12-12T22:03:20.341340+00:00",
+  "review_fixes_pending": null,
+  "test_defects_pending": null,
+  "pr": null,
+  "archived_at": null
+}

@@ -1,10 +1,7 @@
 # commands.yaml — machine-only SSoT for project build/test/run commands
 # read by Backend Dev, Frontend Dev, Test Engineer, and review agents
 #
-# NOTE: OutfitManager is currently a legacy non-SDK project (Source/OutfitManager.sln,
-# packages.config, MSBuild ToolsVersion 15.0). The commands below target the modernized
-# sibling standard (.slnx + .NET 10 SDK + dotnet + jb), matching rimworld-equipmentmanager /
-# rimworld-workmanager. They become runnable once OM is migrated to that stack (planned sprint).
+# OutfitManager uses the .NET 10 SDK and targets RimWorld 1.7.
 
 test: "dotnet test Source/OutfitManager.slnx"
 lint: "dotnet format Source/OutfitManager.slnx --verify-no-changes"
@@ -20,8 +17,8 @@ custom:
   # --toolset-path is required to bypass MSB4236 (.slnx format requires .NET 10 SDK MSBuild).
   # For jb-inspect: run `dotnet build Source/OutfitManager.slnx -c Release` first, then run
   # jb-inspect with --no-build so binaries already exist (known-good invocation).
-  jb-cleanup: "jb cleanupcode Source\\OutfitManager.slnx --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.300\\MSBuild.dll\""
-  jb-inspect: "jb inspectcode Source\\OutfitManager.slnx -o=\".\\TestResults\\jb-inspect.sarif\" --no-build --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.300\\MSBuild.dll\""
+  jb-cleanup: "jb cleanupcode Source\\OutfitManager.slnx --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.405\\MSBuild.dll\""
+  jb-inspect: "jb inspectcode Source\\OutfitManager.slnx -o=\".\\TestResults\\jb-inspect.sarif\" --no-build --toolset-path=\"C:\\Program Files\\dotnet\\sdk\\10.0.405\\MSBuild.dll\""
 
   # design.md tooling (set by /asd-init per OS — Windows).
   # Convention: linter is always invoked as `designmd-lint`. On Windows, run
