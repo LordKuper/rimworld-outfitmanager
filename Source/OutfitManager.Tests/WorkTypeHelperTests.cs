@@ -126,7 +126,7 @@ public class WorkTypeHelperTests : StateIsolationTestBase
     {
         PrepareRules();
         var workType = AddWorkType("InactiveWork");
-        AddWeightedRule(workType);
+        AddWeightedRule(workType.defName);
         var pawn = CreatePawn();
 
         var weights = WorkTypeHelper.GetNormalizedWorkTypeWeights(pawn);
@@ -144,11 +144,9 @@ public class WorkTypeHelperTests : StateIsolationTestBase
         PrepareRules();
         var eligible = AddWorkType("EligibleWork");
         var excluded = AddWorkType("ExcludedWork");
-        AddWeightedRule(eligible);
+        AddWeightedRule(eligible.defName);
         if (hasEmptyRule)
-        {
             ((List<WorkTypeThingRule>)Settings.WorkTypeRules).Add(new WorkTypeThingRule(excluded.defName));
-        }
         var pawn = CreatePawn(eligible, excluded);
 
         var savedGame = Current.Game;
@@ -198,9 +196,9 @@ public class WorkTypeHelperTests : StateIsolationTestBase
         return workType;
     }
 
-    private static void AddWeightedRule(WorkTypeDef workType)
+    private static void AddWeightedRule(string workTypeName)
     {
-        var rule = new WorkTypeThingRule(workType.defName);
+        var rule = new WorkTypeThingRule(workTypeName);
         rule.SetStatWeight(new StatDef { defName = "ApparelTestStat" }, 1f);
         ((List<WorkTypeThingRule>)Settings.WorkTypeRules).Add(rule);
     }
