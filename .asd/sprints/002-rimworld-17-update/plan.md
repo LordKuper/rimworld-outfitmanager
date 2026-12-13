@@ -35,7 +35,7 @@ Material risk: change: broad-reasoning
 
 ### Task 4: Validate release behavior and scripts
 Material risk: change: cross-domain
-- [x] Verify runtime dependencies and versions, isolated game startup, patch result, and available optional integrations; update applicable non-test scripts and user-facing project content (AC-1, AC-3, AC-4, AC-5, AC-6).
+- [x] Verify runtime dependencies and versions, isolated game startup, patch result, and available optional integrations; update applicable non-test scripts and user-facing project content (AC-1, AC-3, AC-4, AC-5, AC-8).
 
 Orchestrator updates applicable architecture documentation and project command references as phase ownership permits. Tester resolves the three included stubs and verifies requirements during impl-test.
 
@@ -53,6 +53,6 @@ Task 1 adapts test callers before Task 2; Task 2 delivers the 1.7 assembly requi
 | Decision | Covered by |
 |---|---|
 | Keep existing older-version builds | AC-1, Task 2 |
-| Include issue #2 | AC-6, Task 3 |
+| Investigate and close issue #2 as not reproduced | AC-8, Task 3 |
 | Resolve three ignored tests | AC-7, impl-test stub routes |
 | Skip failed baseline build, retain 1.7 verification | AC-2, AC-4, Task 2 |

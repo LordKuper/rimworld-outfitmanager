@@ -11,7 +11,7 @@ responsibility:
 
 | Entry | HEAD analysed | Scope |
 |---|---|---|
-| 1 | | full change surface |
+| 1 | 5430d3d7 | full change surface |
 
 ## Risk → check decisions
 
@@ -46,6 +46,7 @@ The mutation runs used a temporary source copy with the real RimWorld 1.7 refere
 - Result: pass — Debug and Release each 9 passed, 0 failed, 10 existing skips. Pre-authoring run: 5 passed, 0 failed, 13 skipped. Release Cobertura: 15.26% lines, 20.73% branches.
 - Lint / build: pass — solution format check and both builds exited 0; each build reported zero warnings and errors.
 - HEAD: b0615eb2
+- Line delta: tests +0/−0 (net 0); other +698/−465 (net 233)
 
 ## Migration verification
 

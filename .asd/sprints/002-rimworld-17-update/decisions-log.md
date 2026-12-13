@@ -81,3 +81,6 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - **Decision**: Advance to formal impacted tests under adaptive policy.
 - **Rationale**: All planned tasks are complete, Release build and lint passed, no sprint stubs remain, and the user directed issue closure after a controlled comparison.
 - **Affected docs**: plan.md, test-plan.md
+
+- 2026-12-13 — route impl-test entry 1 resume: standard, dispatch HEAD b0615eb26c12211f41ac295e885f3949b84965a1
+- 2026-12-13 — impl-test: impacted set green (9 passed, 10 existing skips, 0 failed), 4/0 added/removed test cases
