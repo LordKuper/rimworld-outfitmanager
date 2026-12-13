@@ -31,7 +31,7 @@ Material risk: change: cross-domain
 
 ### Task 3: Investigate child apparel behavior
 Material risk: change: broad-reasoning
-- [ ] Investigate issue #2 using the available log and mod list, isolated comparison scenarios and relevant code; fix a reproducible Outfit Manager cause if found, or establish an external cause with evidence; if neither can be established, leave AC-6 unmet and report the limitation (AC-6).
+- [x] Investigate issue #2 using available evidence; compare the same isolated child scenario with and without Outfit Manager, record the limitations, and close the issue with the non-reproduction finding as directed (AC-8; supersedes AC-6).
 
 ### Task 4: Validate release behavior and scripts
 Material risk: change: cross-domain
@@ -47,7 +47,7 @@ Orchestrator updates applicable architecture documentation and project command r
 | 3 | Task 4 |
 | 4 | Task 3 |
 
-Task 1 adapts test callers before Task 2; Task 2 delivers the 1.7 assembly required for Task 4 and Task 3. By user direction, finish the other sprint work and checks before the child scenario in Task 3; return to Task 3 before declaring its criterion complete. Task 3 must not claim the historical report resolved solely from a clean synthetic case.
+Task 1 adapts test callers before Task 2; Task 2 delivers the 1.7 assembly required for Task 4 and Task 3. By user direction, finish the other sprint work and checks before the child scenario in Task 3; return to Task 3 before declaring its criterion complete. Task 3 does not claim the historical cause was established; issue #2 was closed with that limitation explicitly stated.
 
 ## Decision coverage
 | Decision | Covered by |

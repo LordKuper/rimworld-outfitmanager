@@ -69,3 +69,15 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - **Affected docs**: README.md, docs/architecture/tech-reference/, Source projects.
 
 - 2026-12-13 — actual RimWorld runtime 10.0.15-waylithclr.dev; Harmony Workshop rc.11 hash 14F05294C3D35EA3E45B15E73DE5ADA2E5FFE61C6A867DCEFD07DADCEA517981 matches NuGet; local Common 1.7 SHA256 8FFF38F920B7CE2349C22DC080C13AEC7A57813500988D8082D70AD254D623C5. Workshop Common currently advertises only 1.5/1.6; README describes alternative. No optional Outfit Manager integrations were found.
+
+## 2026-12-13 — Close issue as not reproduced
+
+- **Decision**: The user directed closing issue #2 with the observed non-reproduction. AC-6 is retired and replaced by AC-8, completed in Task 3, wave 4.
+- **Rationale**: The same child naturally equipped permitted apparel with and without Outfit Manager; the original save is unavailable, so the historical cause remains unknown. Review iterations naming AC-6: 0 (lower bound); fix rounds: 0.
+- **Affected docs**: sprint.md, plan.md, test-plan.md; https://github.com/LordKuper/rimworld-outfitmanager/issues/2#issuecomment-7662669554
+
+## 2026-12-13 — Approve implementation assessment
+
+- **Decision**: Advance to formal impacted tests under adaptive policy.
+- **Rationale**: All planned tasks are complete, Release build and lint passed, no sprint stubs remain, and the user directed issue closure after a controlled comparison.
+- **Affected docs**: plan.md, test-plan.md

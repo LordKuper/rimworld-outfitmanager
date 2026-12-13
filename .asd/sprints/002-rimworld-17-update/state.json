@@ -56,6 +56,20 @@
       "reason": "Adaptive acceptance: tasks map all accepted criteria and user explicitly accepted baseline-build exception; actual 1.7 build and tests remain required",
       "evidence": "plan.md; research.md; explicit user 2026-12-13",
       "artifact_revision": "plan.md"
+    },
+    {
+      "gate": "scope amendment",
+      "decision_actor": "user",
+      "reason": "User directed closing issue #2 as not reproduced after controlled A/B; retire AC-6 and replace with evidence-based AC-8",
+      "evidence": "issue #2 comment 7662669554; AC-6 review iterations 0, fix rounds 0; test-plan child apparel verification",
+      "artifact_revision": "sprint.md; plan.md Task 3 wave 4"
+    },
+    {
+      "gate": "impl assessment",
+      "decision_actor": "orchestrator",
+      "reason": "Adaptive: all tasks complete, build and lint green, no sprint stubs; user accepted issue closure after A/B",
+      "evidence": "plan.md; test-plan.md; Release build and dotnet format exit 0",
+      "artifact_revision": "plan.md"
     }
   ],
   "task_routing": {},
@@ -79,7 +93,7 @@
     }
   },
   "created_at": "2026-12-12T20:33:48.426143+00:00",
-  "updated_at": "2026-12-12T22:03:20.341340+00:00",
+  "updated_at": "2026-12-13T00:18:27.928012+00:00",
   "review_fixes_pending": null,
   "test_defects_pending": null,
   "pr": null,

@@ -79,7 +79,7 @@ source: ../rimworld-equipmentmanager/design/architecture/stack.html (sibling sta
 
 <section id="constraints" class="callout warn"><h2>Constraints</h2><ul><li>Keep the released 1.6 directory unchanged; active builds target 1.7 and output to <code>1.7/Assemblies</code>.</li><li>Resolve game and Common assemblies locally; do not bundle game, Harmony or Common assemblies in the mod.</li><li>The apparel scoring transpiler must log failure and return unmodified instructions when the IL anchor is absent.</li><li>Preserve saved settings and behavior. Both configurations enforce warnings as errors.</li><li>Use an isolated game profile for runtime verification.</li></ul></section>
 
-<section id="knowledge-gap" class="hero"><h2>Knowledge-gap risk</h2><p>Game API, Harmony IL and upstream Common are version-sensitive. Verify the actual runtime DLLs and the scoring patch in-game; successful compilation alone is insufficient. The historical child-apparel report remains under investigation.</p></section>
+<section id="knowledge-gap" class="hero"><h2>Knowledge-gap risk</h2><p>Game API, Harmony IL and upstream Common are version-sensitive. Verify the actual runtime DLLs and the scoring patch in-game; successful compilation alone is insufficient. The historical child-apparel report was not reproduced in a controlled 1.7 comparison; its original cause is unknown.</p></section>
 
       </main>
       <footer>by asd-architect | 2026-12-13 | sprint 002</footer>

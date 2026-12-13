@@ -17,9 +17,11 @@ Update the mod for RimWorld 1.7 while preserving content and support for previou
 - AC-4: Adapt and verify tests, build and validation scripts, and documentation for the 1.7 target. Run both configurations and the applicable test suite and localization checks; record actual results.
 - AC-5: Launch RimWorld 1.7 in an isolated profile with required Harmony and Common dependencies and locally available compatible optional integrations, verify mod loading and apparel-scoring patch application, and record game, dependency identities and logs. Preserve the user's normal mod configuration and save data.
 
-- AC-6: Investigate and fix any Outfit Manager cause of children not selecting permitted clothing, based on the issue evidence; verify the outcome or establish the responsible external cause with evidence (issue #2).
+- AC-6 (retired by user decision 2026-12-13; superseded by AC-8): Investigate and fix any Outfit Manager cause of children not selecting permitted clothing, based on the issue evidence; verify the outcome or establish the responsible external cause with evidence (issue #2).
 
 - AC-7: Resolve the three accepted-debt ignored characterization tests for null work settings, no active work types, and work types without matching rules; implement meaningful verification and remove resolved stub records.
+
+- AC-8: Investigate issue #2, compare natural child apparel behavior in an isolated RimWorld 1.7 scenario with and without Outfit Manager, and document the result and limits; close the issue with the non-reproduction finding as directed by the user.
 
 ## Out of scope
 - Rebuilding or changing prior-version release payloads from current source.
