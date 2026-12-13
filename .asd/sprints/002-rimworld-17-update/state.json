@@ -128,9 +128,14 @@
     }
   },
   "created_at": "2026-12-12T20:33:48.426143+00:00",
-  "updated_at": "2026-12-13T01:32:25.613398+00:00",
+  "updated_at": "2026-12-13T01:33:02.607346+00:00",
   "review_fixes_pending": null,
   "test_defects_pending": null,
-  "pr": null,
+  "pr": {
+    "number": 6,
+    "state": "open",
+    "url": "https://github.com/LordKuper/rimworld-outfitmanager/pull/6",
+    "merge_commit": null
+  },
   "archived_at": null
 }

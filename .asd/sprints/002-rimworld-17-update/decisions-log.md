@@ -43,3 +43,9 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - **Decision**: Publish the sprint PR under adaptive policy, preserving the explicitly exempted untracked scratch file.
 - **Rationale**: Scope, implementation, review and terminal test evidence are complete; the user directed leaving the file unremoved.
 - **Affected docs**: sprint.md, test-plan.md, retrospective.html
+
+## 2026-12-13 — Open sprint PR
+
+- **Decision**: Opened PR #6 ready for review.
+- **Rationale**: Sprint scope, checks and review are complete.
+- **Affected docs**: https://github.com/LordKuper/rimworld-outfitmanager/pull/6
