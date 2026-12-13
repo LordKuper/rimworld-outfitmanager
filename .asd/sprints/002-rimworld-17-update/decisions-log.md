@@ -37,9 +37,3 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
-
-## 2026-12-13 — Leave runner scratch file
-
-- **Decision**: The user directed skipping deletion of the runner commit-message scratch file and continuing. Exclude only that named untracked file from clean-worktree checks; never add it to commits.
-- **Rationale**: The host rejected its removal and the user explicitly chose to leave it.
-- **Affected docs**: friction-log.md F-2; .asd/tmp/002-asd-tester-runner-impl-review-1.commit-msg
