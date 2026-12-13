@@ -40,12 +40,12 @@ The mutation runs used a temporary source copy with the real RimWorld 1.7 refere
 
 ## Suite run
 
-- Command: `dotnet test Source/OutfitManager.slnx -p:OutDir=<scratch> --collect "XPlat Code Coverage" --results-directory <scratch>`
+- Command: `dotnet test Source/OutfitManager.slnx -c Release --no-build --collect "XPlat Code Coverage" --results-directory <scratch>/coverage`
 - Scope: full
-- Scope evidence: Diagnostic run under user-directed sequencing. Formal phase gate remains open for pending child gameplay verification.
-- Result: pass — 9 passed, 0 failed, 10 existing skips. Pre-authoring run: 5 passed, 0 failed, 13 skipped. Cobertura: 16.96% lines, 19.31% branches.
-- Lint / build: pass (scoped dotnet format and Debug compilation by test command)
-- HEAD:
+- Scope evidence: The project, framework, dependency pins, assembly resolver and shared state fixture affect the whole test suite. Both configurations ran all tests in a scratch source copy. Local coverage and full runner logs are under `%TEMP%/outfitmanager-002-impl-test-t_kaei1s/`.
+- Result: pass — Debug and Release each 9 passed, 0 failed, 10 existing skips. Pre-authoring run: 5 passed, 0 failed, 13 skipped. Release Cobertura: 15.26% lines, 20.73% branches.
+- Lint / build: pass — solution format check and both builds exited 0; each build reported zero warnings and errors.
+- HEAD: b0615eb2
 
 ## Migration verification
 
