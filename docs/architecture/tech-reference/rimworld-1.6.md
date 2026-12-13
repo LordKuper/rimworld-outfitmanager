@@ -7,6 +7,8 @@ responsibility:
 
 # RimWorld game API (Assembly-CSharp) @ 1.6 (game-bound)
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://rimworldwiki.com/wiki/Modding (modding wiki); decompiled `Assembly-CSharp.dll` is the authoritative API surface
 - Last verified: 2026-06-07

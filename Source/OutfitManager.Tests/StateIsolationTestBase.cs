@@ -17,9 +17,9 @@ namespace LordKuper.OutfitManager.Tests;
 public abstract class StateIsolationTestBase
 {
     /// <summary>
-    ///     Snapshot of OutfitManager and RimWorld static state, keyed by field name.
+    ///     Snapshot of OutfitManager and RimWorld static state, keyed by field identity.
     /// </summary>
-    private Dictionary<string, (Type FieldType, object? Value)> _stateSnapshot = new();
+    private readonly Dictionary<FieldInfo, object?> _stateSnapshot = new();
 
     /// <summary>
     ///     Snapshots all mutable static state before the test runs.
@@ -28,7 +28,7 @@ public abstract class StateIsolationTestBase
     [SetUp]
     public void SnapshotState()
     {
-        _stateSnapshot = new Dictionary<string, (Type, object?)>();
+        _stateSnapshot.Clear();
 
         // ApparelScoring statics
         SnapshotField(typeof(ApparelScoring), "_isInitialized");
@@ -60,9 +60,10 @@ public abstract class StateIsolationTestBase
     [TearDown]
     public void RestoreState()
     {
-        foreach (var entry in _stateSnapshot)
-            if (!RestoreField(typeof(ApparelScoring), entry.Key, entry.Value.FieldType, entry.Value.Value))
-                RestoreField(typeof(Settings), entry.Key, entry.Value.FieldType, entry.Value.Value);
+        foreach (var (field, value) in _stateSnapshot)
+        {
+            RestoreField(field, value);
+        }
     }
 
     /// <summary>
@@ -93,35 +94,28 @@ public abstract class StateIsolationTestBase
                 var clonedList = Activator.CreateInstance(fieldType);
                 if (clonedList is IList clonedIList)
                 {
-                    foreach (var item in sourceList) clonedIList.Add(item);
+                    foreach (var item in sourceList)
+                    {
+                        clonedIList.Add(item);
+                    }
 
                     snapshotValue = clonedIList;
                 }
             }
         }
-        else if (value is ConditionalWeakTable<Apparel, ApparelCache>)
-        {
-            // ConditionalWeakTable cannot be cloned; we reset it to empty on restore
-            snapshotValue = "ConditionalWeakTable";
-        }
-
-        _stateSnapshot[fieldName] = (fieldType, snapshotValue);
+        _stateSnapshot[field] = snapshotValue;
     }
 
     /// <summary>
     ///     Restores a static field to its snapshotted value.
-    ///     Returns true if the field was restored, false if it doesn't exist on the target type.
     /// </summary>
-    private bool RestoreField(Type type, string fieldName, Type fieldType, object? snapshotValue)
+    private static void RestoreField(FieldInfo field, object? snapshotValue)
     {
-        var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-        if (field == null) return false;
-
-        if (snapshotValue is "ConditionalWeakTable")
+        var fieldType = field.FieldType;
+        if (snapshotValue is ConditionalWeakTable<Apparel, ApparelCache> cache)
         {
-            // ConditionalWeakTable cannot be restored; create a fresh one
-            var cwt = Activator.CreateInstance(fieldType)!;
-            field.SetValue(null, cwt);
+            // .NET does not allow reassigning the static readonly cache after initialization.
+            cache.Clear();
         }
         else if (fieldType.IsGenericType && fieldType.GetGenericTypeDefinition() == typeof(List<>))
         {
@@ -130,14 +124,15 @@ public abstract class StateIsolationTestBase
             if (currentValue is IList currentList && snapshotValue is IList snapshotList)
             {
                 currentList.Clear();
-                foreach (var item in snapshotList) currentList.Add(item);
+                foreach (var item in snapshotList)
+                {
+                    currentList.Add(item);
+                }
             }
         }
         else
         {
             field.SetValue(null, snapshotValue);
         }
-
-        return true;
     }
 }

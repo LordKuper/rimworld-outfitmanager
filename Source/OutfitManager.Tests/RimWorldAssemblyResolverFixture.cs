@@ -1,49 +1,37 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Reflection;
 
 /// <summary>
-///     Resolves RimWorld assemblies by reading the AssemblyMetadata "RimWorldManagedDir" attribute
-///     and registering an AppDomain.AssemblyResolve handler that loads assemblies from that directory.
-///     Declared at the global (namespace-less) scope so NUnit runs this fixture before any test type
-///     in any namespace loads — ensuring the RimWorld assembly resolver is registered before the CLR
-///     attempts to load any RimWorld-typed class.
+///     Resolves additional RimWorld dependencies from the game directory while NUnit runs tests.
 /// </summary>
 [SetUpFixture]
+[SuppressMessage("ReSharper", "CheckNamespace",
+    Justification = "NUnit applies this setup to all test namespaces when the fixture is in the global namespace.")]
 public class RimWorldAssemblyResolverFixture
 {
     /// <summary>
-    ///     Registers the AppDomain.AssemblyResolve handler to load RimWorld assemblies from the configured
-    ///     RimWorldManagedDir.
+    ///     Registers the game assembly resolver before running fixtures.
     /// </summary>
     [OneTimeSetUp]
     public void RegisterAssemblyResolver()
     {
         var testAssembly = typeof(RimWorldAssemblyResolverFixture).Assembly;
-        var rimWorldManagedDirAttribute = testAssembly
+        var rimWorldDir = testAssembly
             .GetCustomAttributes<AssemblyMetadataAttribute>()
-            .FirstOrDefault(a => a.Key == "RimWorldManagedDir")
-            ?? throw new InvalidOperationException(
-                "RimWorldAssemblyResolverFixture: AssemblyMetadata 'RimWorldManagedDir' not found. " +
-                "Check the test project file for <AssemblyMetadata Include=\"RimWorldManagedDir\" Value=\"...\" />.");
+            .FirstOrDefault(a => a.Key == "RimWorldDir")?.Value;
 
-        if (string.IsNullOrEmpty(rimWorldManagedDirAttribute.Value))
-            throw new InvalidOperationException(
-                "RimWorldAssemblyResolverFixture: AssemblyMetadata 'RimWorldManagedDir' is empty. " +
-                "Check that the RIMWORLD_DIR environment variable is set correctly.");
-
-        var rimWorldManagedDir = rimWorldManagedDirAttribute.Value;
-
-        if (!Directory.Exists(rimWorldManagedDir))
+        if (!Directory.Exists(rimWorldDir))
             throw new DirectoryNotFoundException(
-                $"RimWorldAssemblyResolverFixture: RimWorldManagedDir '{rimWorldManagedDir}' does not exist. " +
+                $"RimWorld game directory '{rimWorldDir}' does not exist. " +
                 "Check that the RIMWORLD_DIR environment variable is set correctly.");
 
         AppDomain.CurrentDomain.AssemblyResolve += (_, args) =>
         {
-            var assemblyName = args.Name.Split(',')[0];
-            var assemblyPath = Path.Combine(rimWorldManagedDir, $"{assemblyName}.dll");
+            var assemblyName = new AssemblyName(args.Name).Name;
+            var assemblyPath = Path.Combine(rimWorldDir, $"{assemblyName}.dll");
             return File.Exists(assemblyPath) ? Assembly.LoadFrom(assemblyPath) : null;
         };
     }

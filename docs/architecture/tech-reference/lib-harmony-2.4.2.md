@@ -7,6 +7,8 @@ responsibility:
 
 # Lib.Harmony @ 2.4.2
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://harmony.pardeike.net/
 - Last verified: 2026-06-07

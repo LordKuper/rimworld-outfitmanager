@@ -27,6 +27,7 @@ internal static class JobGiverPatch
         var insertionIndex = -1;
         var code = new List<CodeInstruction>(instructions);
         for (var i = 0; i < code.Count - 4; i++)
+        {
             if (code[i].opcode == OpCodes.Ldloc_0 && code[i + 1].opcode == OpCodes.Ldarg_1 &&
                 code[i + 2].opcode == OpCodes.Callvirt && specialScoreMethod.Equals(code[i + 2].operand) &&
                 code[i + 3].opcode == OpCodes.Add && code[i + 4].opcode == OpCodes.Stloc_0)
@@ -34,6 +35,7 @@ internal static class JobGiverPatch
                 insertionIndex = i;
                 break;
             }
+        }
 
         if (insertionIndex == -1)
         {

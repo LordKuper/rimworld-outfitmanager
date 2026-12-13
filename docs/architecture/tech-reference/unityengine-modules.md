@@ -7,6 +7,8 @@ responsibility:
 
 # UnityEngine modules (Core / IMGUI / TextRendering) @ game-bound (RimWorld's bundled Unity)
 
+> Historical reference for the 1.6 development stack. The active 1.7 stack is documented in [stack.html](../stack.html).
+
 ## Canonical source
 - Official docs: https://docs.unity3d.com/ScriptReference/ (Unity Scripting API)
 - Last verified: 2026-06-07

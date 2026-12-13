@@ -13,6 +13,3 @@ Persists across sprint archival.
 
 | Sprint | File:Line | Reason | Owner |
 |---|---|---|---|
-| 001-full-audit-alignment | Source/OutfitManager.Tests/WorkTypeHelperTests.cs:114 | (accepted-debt) `[Ignore]`d characterization test for `GetNormalizedWorkTypeWeights` null-workSettings branch; needs live RimWorld Pawn/workSettings context (same in-game limitation as MS-2/MS-3). Enable when in-game verification infra exists. | test-engineer |
-| 001-full-audit-alignment | Source/OutfitManager.Tests/WorkTypeHelperTests.cs:127 | (accepted-debt) `[Ignore]`d characterization test for `GetNormalizedWorkTypeWeights` no-active-work-types branch; needs live RimWorld Pawn context. Enable when in-game verification infra exists. | test-engineer |
-| 001-full-audit-alignment | Source/OutfitManager.Tests/WorkTypeHelperTests.cs:140 | (accepted-debt) `[Ignore]`d characterization test for `GetNormalizedWorkTypeWeights` no-rules-for-work-type branch; needs live RimWorld Pawn context. Enable when in-game verification infra exists. | test-engineer |

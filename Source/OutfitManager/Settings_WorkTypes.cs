@@ -110,7 +110,10 @@ public partial class Settings
                 continue;
             }
 
-            foreach (var statWeight in rule.StatWeights) statWeight.Protected = false;
+            foreach (var statWeight in rule.StatWeights)
+            {
+                statWeight.Protected = false;
+            }
         }
 
         foreach (var workType in WorkTypeDefsUtility.WorkTypeDefsInPriorityOrder)
@@ -146,8 +149,10 @@ public partial class Settings
 #if DEBUG
         Logger.LogMessage("Initializing work type rules...");
         foreach (var rule in _workTypeRules)
+        {
             Logger.LogMessage(
                 $"{rule.Label} - {string.Join(", ", rule.StatWeights.Select(sw => $"{(sw.Protected ? "*" : string.Empty)}{sw.StatDefName}={sw.Weight:F2}"))}");
+        }
 #endif
     }
 
