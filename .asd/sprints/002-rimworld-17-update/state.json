@@ -84,6 +84,13 @@
       "reason": "Existing flat project layout unchanged",
       "evidence": "config subsystem_decomposition disabled; audit.md",
       "artifact_revision": "docs/product/requirements.html"
+    },
+    {
+      "gate": "cleanup scratch exception",
+      "decision_actor": "user",
+      "reason": "User explicitly directed leaving the rejected scratch file in place",
+      "evidence": ".asd/tmp/002-asd-tester-runner-impl-review-1.commit-msg; user reply",
+      "artifact_revision": "cleanup"
     }
   ],
   "task_routing": {},
@@ -114,7 +121,7 @@
     }
   },
   "created_at": "2026-12-12T20:33:48.426143+00:00",
-  "updated_at": "2026-12-13T00:31:51.031411+00:00",
+  "updated_at": "2026-12-13T01:29:28.094700+00:00",
   "review_fixes_pending": null,
   "test_defects_pending": null,
   "pr": null,
