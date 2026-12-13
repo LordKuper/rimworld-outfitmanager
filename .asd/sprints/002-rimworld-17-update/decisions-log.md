@@ -84,3 +84,7 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 
 - 2026-12-13 — route impl-test entry 1 resume: standard, dispatch HEAD b0615eb26c12211f41ac295e885f3949b84965a1
 - 2026-12-13 — impl-test: impacted set green (9 passed, 10 existing skips, 0 failed), 4/0 added/removed test cases
+
+- 2026-12-13 — route F-1: standard, dispatch HEAD 95a6b5e893480252b41bf101e8c5612e605d1b80
+
+- 2026-12-13 — impl-review wave-1/iter-01: F-1 resolved in-place by tester commit 3624fef; external review disabled in project config.

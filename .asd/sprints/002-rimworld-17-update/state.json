@@ -1,7 +1,7 @@
 {
   "sprint_id": "002-rimworld-17-update",
   "branch": "sprint/002-rimworld-17-update",
-  "phase": "impl-test",
+  "phase": "impl-review",
   "workflow": "lite",
   "documents": {
     "audit": true,
@@ -84,16 +84,23 @@
       "wave": 1,
       "waves": [
         {
-          "iteration": 0,
-          "verdicts": {},
-          "iteration_heads": {},
+          "iteration": 1,
+          "verdicts": {
+            "iter-01": {
+              "combined": "CONCERNS",
+              "external": "APPROVE (skipped: disabled)"
+            }
+          },
+          "iteration_heads": {
+            "iter-01": "95a6b5e893480252b41bf101e8c5612e605d1b80"
+          },
           "latched": {}
         }
       ]
     }
   },
   "created_at": "2026-12-12T20:33:48.426143+00:00",
-  "updated_at": "2026-12-13T00:18:45.150350+00:00",
+  "updated_at": "2026-12-13T00:26:59.637614+00:00",
   "review_fixes_pending": null,
   "test_defects_pending": null,
   "pr": null,
