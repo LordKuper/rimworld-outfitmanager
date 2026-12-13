@@ -42,14 +42,13 @@ The mutation runs used a temporary source copy with the real RimWorld 1.7 refere
 
 ## Suite run
 
-- Command: `dotnet test Source/OutfitManager.slnx -c Release --no-build --collect "XPlat Code Coverage" --results-directory <scratch>/coverage`
+- Command: `dotnet test Source/OutfitManager.slnx`
 - Scope: full
-- Scope evidence: The project, framework, dependency pins, assembly resolver and shared state fixture affect the whole test suite. Both configurations ran all tests in a scratch source copy. Local coverage and full runner logs are under `%TEMP%/outfitmanager-002-impl-test-t_kaei1s/`.
-- Result: pass — Debug and Release each 9 passed, 0 failed, 10 existing skips. Pre-authoring run: 5 passed, 0 failed, 13 skipped. Release Cobertura: 15.26% lines, 20.73% branches.
-- Lint / build: pass — solution format check and both builds exited 0; each build reported zero warnings and errors.
-- HEAD: b0615eb2
+- Scope evidence: The project, framework, dependency pins, assembly resolver and shared state fixture affect the whole test suite. This terminal run used the configured unscoped full test command.
+- Result: pass — 9 passed, 0 failed, 10 existing skips. Complete runner output and exit code: `%TEMP%/002-terminal-suite/test.runner.log`.
+- Lint / build: pass — `dotnet format Source/OutfitManager.slnx --verify-no-changes` exited 0; `dotnet build Source/OutfitManager.slnx -c Release` exited 0 with 0 warnings and 0 errors. Logs: `%TEMP%/002-terminal-suite/lint.runner.log`, `%TEMP%/002-terminal-suite/build.runner.log`. Smoke: skipped — no `smoke` command is configured.
+- HEAD: cc400656e1b27719c770e422c1a49525d4e723d5
 - Line delta: tests +0/−0 (net 0); other +698/−465 (net 233)
-
 ## Migration verification
 
 - AC-1: The 1.7 English XML is byte-identical to 1.6. It contains six unique, nonempty keys and exactly matches the source-derived key set. `About.xml` retains the 1.6 declaration, adds 1.7, and preserves the package ID, dependencies and ordering. The tracked 1.6 directory matches `origin/master`; its DLL SHA-256 is `930185F4763015C58336A8537E61A08B25EAEDC344E8D1C14DA8B6E3123A9569`. The ignored local PDB predates the sprint.
