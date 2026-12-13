@@ -1,7 +1,7 @@
 {
   "sprint_id": "002-rimworld-17-update",
   "branch": "sprint/002-rimworld-17-update",
-  "phase": "impl-review",
+  "phase": "design-promote",
   "workflow": "lite",
   "documents": {
     "audit": true,
@@ -70,6 +70,20 @@
       "reason": "Adaptive: all tasks complete, build and lint green, no sprint stubs; user accepted issue closure after A/B",
       "evidence": "plan.md; test-plan.md; Release build and dotnet format exit 0",
       "artifact_revision": "plan.md"
+    },
+    {
+      "gate": "impl-review green handoff",
+      "decision_actor": "orchestrator",
+      "reason": "Combined review finding F-1 fixed and verified; terminal full suite and build/lint passed",
+      "evidence": "reviews/impl/wave-1/iter-01/combined.md; test-plan.md suite HEAD cc40065",
+      "artifact_revision": "review wave-1/iter-01"
+    },
+    {
+      "gate": "decomposition",
+      "decision_actor": "orchestrator",
+      "reason": "Existing flat project layout unchanged",
+      "evidence": "config subsystem_decomposition disabled; audit.md",
+      "artifact_revision": "docs/product/requirements.html"
     }
   ],
   "task_routing": {},
@@ -100,7 +114,7 @@
     }
   },
   "created_at": "2026-12-12T20:33:48.426143+00:00",
-  "updated_at": "2026-12-13T00:26:59.637614+00:00",
+  "updated_at": "2026-12-13T00:31:32.281846+00:00",
   "review_fixes_pending": null,
   "test_defects_pending": null,
   "pr": null,

@@ -37,3 +37,9 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+
+## 2026-12-13 — Promote project documentation
+
+- **Decision**: Record stable product requirements and fold 1.7 runtime and dependency decisions into the existing flat stack document.
+- **Rationale**: The accepted implementation and scope update the existing project without introducing a subsystem. Earlier 1.6-only references are marked historical.
+- **Affected docs**: docs/product/requirements.html, docs/product/concept.html, docs/architecture/stack.html, docs/architecture/tech-reference/

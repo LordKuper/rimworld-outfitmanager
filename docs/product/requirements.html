@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+responsibility:
+  owns: product requirements for Outfit Manager
+  excludes: implementation and architectural decisions
+  delegates_to: ../architecture/stack.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="PRD">
+  <meta name="subsystem" content="project">
+  <meta name="sprint-id" content="">
+  <meta name="status" content="approved">
+  <meta name="updated" content="2026-12-13">
+  <meta name="responsibility" content="product requirements for Outfit Manager">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Outfit Manager — Requirements</title>
+  <link rel="stylesheet" href="../ux/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="../ux/html-assets/styles.css" data-asd-asset="styles">
+  
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents"><p class="toc-title">Contents</p><ol><li><a href="#problem">Problem</a></li><li><a href="#goals">Goals</a></li><li><a href="#user-stories">User stories</a></li><li><a href="#acceptance-criteria">Acceptance criteria</a></li><li><a href="#non-goals">Non-goals</a></li></ol></nav>
+    <div class="content">
+      <header>
+        <div class="badges">
+          <span>PRD</span>
+          <span>project</span>
+          <span class="status-approved">approved</span>
+        </div>
+        <h1>Outfit Manager — Requirements</h1>
+        <div class="stats">2 goals · 2 stories · 4 criteria · updated 2026-12-13</div>
+      </header>
+      <main><section id="problem" class="hero"><h2>Problem</h2><p class="lede">Vanilla apparel scoring does not account for the work a colonist performs.</p></section>
+<section id="goals"><h2>Goals</h2><ol class="goal-grid"><li><span class="num">G1</span><p>Augment the vanilla apparel optimizer with configurable work-aware scoring.</p></li><li><span class="num">G2</span><p>Support RimWorld 1.6 and 1.7 while preserving the previous release payload.</p></li></ol></section>
+<section id="user-stories"><h2>User stories</h2><details class="role-group" open><summary>Player <span class="count">2</span></summary><ul class="stories"><li><b>As a</b> player, <b>I want</b> colonists to select apparel suited to their active work, <b>so that</b> equipment improves their work without manual outfit assignment.</li><li><b>As a</b> player on a supported game version, <b>I want</b> the appropriate mod version and its dependencies to load, <b>so that</b> I can continue using the mod.</li></ul></details></section>
+<section id="acceptance-criteria"><h2>Acceptance criteria</h2><table class="ac-table"><thead><tr><th>ID</th><th>Criterion</th><th>Area</th><th>Priority</th></tr></thead><tbody><tr id="AC-1"><td><a href="#AC-1">AC-1</a></td><td>The mod augments vanilla apparel scoring using the pawn's active work priorities and configurable work-type rules.</td><td><span class="chip area">scoring</span></td><td><span class="chip prio-must">must</span></td></tr><tr id="AC-2"><td><a href="#AC-2">AC-2</a></td><td>The game loads the versioned payload for RimWorld 1.6 or 1.7 and the declared Harmony and Common dependencies.</td><td><span class="chip area">compatibility</span></td><td><span class="chip prio-must">must</span></td></tr><tr id="AC-3"><td><a href="#AC-3">AC-3</a></td><td>The 1.7 patch logs its application or failure; on an unmatched target it leaves vanilla scoring unchanged.</td><td><span class="chip area">compatibility</span></td><td><span class="chip prio-must">must</span></td></tr><tr id="AC-4"><td><a href="#AC-4">AC-4</a></td><td>Game settings and localized labels remain available in the supported payloads.</td><td><span class="chip area">settings</span></td><td><span class="chip prio-must">must</span></td></tr></tbody></table></section>
+<section id="non-goals" class="callout warn"><h2>Non-goals</h2><ul class="non-goals"><li>Replace the vanilla apparel policy interface or add apparel content.</li><li>Guarantee compatibility with every other apparel-scoring modification.</li></ul></section></main>
+      <footer>by ASD workflow | 2026-12-13 | sprint </footer>
+    </div>
+  </div>
+</body>
+</html>
