@@ -78,3 +78,15 @@
 {"op":"close","id":"suite impl-test#1","kind":"suite","parent":"asd-tester impl-test#1","start":"2026-12-13T00:19:36.200Z","end":"2026-12-13T00:19:59.370Z","outcome":"done","attrs":{"scope":"full"}}
 {"op":"close","id":"asd-tester impl-test#1","kind":"dispatch","parent":"impl-test#1","start":"2026-12-13T00:18:45.237Z","end":"2026-12-13T00:20:51.144Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":73134}}
 {"op":"close","id":"impl-test#1","kind":"phase","parent":null,"start":"2026-12-13T00:18:34.427Z","end":"2026-12-13T00:21:01.907Z","outcome":"done","attrs":{}}
+{"op":"open","id":"impl-review#1","kind":"phase","parent":null,"start":"2026-12-13T00:21:16.319Z","attrs":{}}
+{"op":"open","id":"impl-review wave-1/iter-01","kind":"review-iteration","parent":"impl-review#1","start":"2026-12-13T00:21:30.605Z","attrs":{}}
+{"op":"open","id":"combined wave-1/iter-01","kind":"dispatch","parent":"impl-review#1","start":"2026-12-13T00:21:56.094Z","attrs":{"agent":"asd-reviewer-combined","tier":"standard","model":"sol","context_bytes":81528}}
+{"op":"close","id":"combined wave-1/iter-01","kind":"dispatch","parent":"impl-review#1","start":"2026-12-13T00:21:56.094Z","end":"2026-12-13T00:24:11.103Z","outcome":"done","attrs":{"agent":"asd-reviewer-combined","tier":"standard","model":"sol","context_bytes":81528}}
+{"op":"open","id":"F-1 test fix","kind":"dispatch","parent":"impl-review#1","start":"2026-12-13T00:24:21.353Z","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":70251}}
+{"op":"open","id":"suite impl-review F-1 fail-first","kind":"suite","parent":"F-1 test fix","start":"2026-12-13T00:25:15.991Z","attrs":{"scope":"named"}}
+{"op":"close","id":"suite impl-review F-1 fail-first","kind":"suite","parent":"F-1 test fix","start":"2026-12-13T00:25:15.991Z","end":"2026-12-13T00:25:25.262Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"suite impl-review F-1 fixed","kind":"suite","parent":"F-1 test fix","start":"2026-12-13T00:25:50.626Z","attrs":{"scope":"named"}}
+{"op":"close","id":"suite impl-review F-1 fixed","kind":"suite","parent":"F-1 test fix","start":"2026-12-13T00:25:50.626Z","end":"2026-12-13T00:25:52.825Z","outcome":"done","attrs":{"scope":"named"}}
+{"op":"open","id":"suite impl-review F-1 impacted","kind":"suite","parent":"F-1 test fix","start":"2026-12-13T00:26:04.953Z","attrs":{"scope":"impacted"}}
+{"op":"close","id":"suite impl-review F-1 impacted","kind":"suite","parent":"F-1 test fix","start":"2026-12-13T00:26:04.953Z","end":"2026-12-13T00:26:12.164Z","outcome":"done","attrs":{"scope":"impacted"}}
+{"op":"close","id":"F-1 test fix","kind":"dispatch","parent":"impl-review#1","start":"2026-12-13T00:24:21.353Z","end":"2026-12-13T00:26:59.573Z","outcome":"done","attrs":{"agent":"asd-tester","tier":"standard","model":"sol","context_bytes":70251}}
