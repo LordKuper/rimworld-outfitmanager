@@ -88,3 +88,5 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 - 2026-12-13 — route F-1: standard, dispatch HEAD 95a6b5e893480252b41bf101e8c5612e605d1b80
 
 - 2026-12-13 — impl-review wave-1/iter-01: F-1 resolved in-place by tester commit 3624fef; external review disabled in project config.
+
+- 2026-12-13 — route impl-review wave-1/iter-01 suite: runner, dispatch HEAD f1c5c31faf9a0e51c187c2b863ae771f21120387
