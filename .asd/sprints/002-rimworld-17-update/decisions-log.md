@@ -37,3 +37,9 @@ A decision whose value must survive this sprint's archival is ALSO written into 
 ## Entries
 
 <!-- entries appended below this line -->
+
+## 2026-12-13 — Prepare pull request
+
+- **Decision**: Publish the sprint PR under adaptive policy, preserving the explicitly exempted untracked scratch file.
+- **Rationale**: Scope, implementation, review and terminal test evidence are complete; the user directed leaving the file unremoved.
+- **Affected docs**: sprint.md, test-plan.md, retrospective.html

@@ -105,3 +105,8 @@
 {"op":"close","id":"asd-advisor cleanup#1","kind":"dispatch","parent":"cleanup#1","start":"2026-12-13T00:32:18.764Z","end":"2026-12-13T00:33:09.525Z","outcome":"interrupted","attrs":{"agent":"asd-advisor","tier":"standard","model":"astra","context_bytes":18314}}
 {"op":"close","id":"cleanup#1","kind":"phase","parent":null,"start":"2026-12-13T00:31:50.891Z","end":"2026-12-13T00:33:09.525Z","outcome":"interrupted","attrs":{}}
 {"op":"open","id":"cleanup#2","kind":"phase","parent":null,"start":"2026-12-13T01:29:28.013Z","attrs":{}}
+{"op":"close","id":"cleanup#2","kind":"phase","parent":null,"start":"2026-12-13T01:29:28.013Z","end":"2026-12-13T01:29:52.460Z","outcome":"done","attrs":{}}
+{"op":"open","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-13T01:29:52.583Z","attrs":{}}
+{"op":"close","id":"retro#1","kind":"phase","parent":null,"start":"2026-12-13T01:29:52.583Z","end":"2026-12-13T01:31:25.407Z","outcome":"done","attrs":{}}
+{"op":"open","id":"pr#1","kind":"phase","parent":null,"start":"2026-12-13T01:31:25.521Z","attrs":{}}
+{"op":"close","id":"pr#1","kind":"phase","parent":null,"start":"2026-12-13T01:31:25.521Z","end":"2026-12-13T01:32:25.669Z","outcome":"done","attrs":{}}

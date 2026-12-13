@@ -1,7 +1,7 @@
 {
   "sprint_id": "002-rimworld-17-update",
   "branch": "sprint/002-rimworld-17-update",
-  "phase": "retro",
+  "phase": "pr",
   "workflow": "lite",
   "documents": {
     "audit": true,
@@ -91,6 +91,13 @@
       "reason": "User explicitly directed leaving the rejected scratch file in place",
       "evidence": ".asd/tmp/002-asd-tester-runner-impl-review-1.commit-msg; user reply",
       "artifact_revision": "cleanup"
+    },
+    {
+      "gate": "pr publication",
+      "decision_actor": "orchestrator",
+      "reason": "Adaptive: user authorized the sprint and issue disposition; review, full suite, game comparison and build/lint passed",
+      "evidence": "combined review F-1 resolved; test-plan terminal suite cc40065; child comparison; user requested skip scratch removal",
+      "artifact_revision": "sprint.md; test-plan.md"
     }
   ],
   "task_routing": {},
@@ -121,7 +128,7 @@
     }
   },
   "created_at": "2026-12-12T20:33:48.426143+00:00",
-  "updated_at": "2026-12-13T01:31:25.357382+00:00",
+  "updated_at": "2026-12-13T01:32:25.613398+00:00",
   "review_fixes_pending": null,
   "test_defects_pending": null,
   "pr": null,
