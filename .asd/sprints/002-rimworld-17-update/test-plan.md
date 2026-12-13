@@ -20,7 +20,7 @@ responsibility:
 | AC-1, metadata and localization | 1.7 can omit a translation key or overwrite the 1.6 payload. | static/arch | none | A static comparison checks the full source key set, localized values, package metadata and tracked old files. |
 | AC-2–4, 1.7 build and tooling | The game and tooling migration may package external DLLs, bind mismatched assemblies or break one configuration. | component/contract | keep | Build to the normal versioned path in a scratch source copy and run the existing suite in each configuration. Inspect actual resolved packages and payloads. |
 | AC-5, isolated startup | The scoring patch may fail to apply or the release may bind the wrong dependency. | e2e | none | The sandbox run exercised the actual 1.7 runtime and logged the patch outcome. No additional unit test repeats startup. |
-| AC-6, child apparel | The scoring patch may prevent a child from choosing permitted clothing. | e2e | none | A controlled in-game comparison uses the same pawn, garment, policy, stockpile and starting tick for both launches. |
+| AC-8, child apparel | The scoring patch may prevent a child from choosing permitted clothing. | e2e | none | A controlled in-game comparison uses the same pawn, garment, policy, stockpile and starting tick for both launches. |
 | AC-7, work-type selection | Missing trackers or absent rules can interrupt scoring. Unusable work types can distort normalization. | component/contract | add | Exercise the production method using game types with controlled priorities and rules. |
 
 ## Removed tests
@@ -67,7 +67,7 @@ Both launches used Runtime 1.7.5028 rev893 with Harmony, Common, the same DLCs a
 
 Both logs confirmed uninjured `Human19853`, the same stockpile and permitted garment, and 126 in-game ticks from the saved starting state to wearing the item. The shared `DrawTexture` and missing hidden funeral precept warnings had no effect on the observed apparel sequence. The logs are in `%TEMP%/outfitmanager-sprint-002-child-control/autostart-stdout.txt` and `%TEMP%/outfitmanager-sprint-002-child-treatment/autostart-stdout.txt`.
 
-The reported symptom did not reproduce in this scenario. The reporter's save returned HTTP 404, and their large mod list was outside this controlled comparison. The run does not establish a cause or resolution for the historical report. Keep issue #2 open.
+The reported symptom did not reproduce in this scenario. The reporter's save returned HTTP 404, and their mod list was outside this controlled comparison. The historical cause remains unknown. AC-8 superseded AC-6 under the user's revised acceptance criteria. The user directed closing issue #2 as not reproduced, and the result and limitations were posted with the closure. [Issue #2 closure comment](https://github.com/LordKuper/rimworld-outfitmanager/issues/2#issuecomment-7662669554)
 
 ## Defects
 
