@@ -23,6 +23,8 @@ responsibility:
 | AC-8, child apparel | The scoring patch may prevent a child from choosing permitted clothing. | e2e | none | A controlled in-game comparison uses the same pawn, garment, policy, stockpile and starting tick for both launches. |
 | AC-7, work-type selection | Missing trackers or absent rules can interrupt scoring. Unusable work types can distort normalization. | component/contract | add | Exercise the production method using game types with controlled priorities and rules. |
 
+| F-1, static-state isolation | Two static flags with the same name can overwrite each other in the snapshot and leak across fixtures. | named regression probe | none | A scratch-only probe seeded opposite values, called snapshot and restore, and checked both original values. `dotnet test Source/OutfitManager.slnx --filter FullyQualifiedName~RestoresEachInitializationFlagToItsOwnBaseline -p:LordKuperCommonDir=D:/Projects/rimworld-common` failed before the fix (exit 1, `RestoresEachInitializationFlagToItsOwnBaseline`, expected `[True, False]`, actual `[False, True]`) and passed after it (exit 0, 1 passed). After removing the probe the three affected fixtures returned 9 passed, 10 existing skips, 0 failed. |
+
 ## Removed tests
 
 | Test | Reason | In change scope |

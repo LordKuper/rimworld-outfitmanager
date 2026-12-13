@@ -17,9 +17,9 @@ namespace LordKuper.OutfitManager.Tests;
 public abstract class StateIsolationTestBase
 {
     /// <summary>
-    ///     Snapshot of OutfitManager and RimWorld static state, keyed by field name.
+    ///     Snapshot of OutfitManager and RimWorld static state, keyed by field identity.
     /// </summary>
-    private Dictionary<string, (Type FieldType, object? Value)> _stateSnapshot = new();
+    private readonly Dictionary<FieldInfo, object?> _stateSnapshot = new();
 
     /// <summary>
     ///     Snapshots all mutable static state before the test runs.
@@ -28,7 +28,7 @@ public abstract class StateIsolationTestBase
     [SetUp]
     public void SnapshotState()
     {
-        _stateSnapshot = new Dictionary<string, (Type, object?)>();
+        _stateSnapshot.Clear();
 
         // ApparelScoring statics
         SnapshotField(typeof(ApparelScoring), "_isInitialized");
@@ -60,10 +60,9 @@ public abstract class StateIsolationTestBase
     [TearDown]
     public void RestoreState()
     {
-        foreach (var entry in _stateSnapshot)
+        foreach (var (field, value) in _stateSnapshot)
         {
-            if (!RestoreField(typeof(ApparelScoring), entry.Key, entry.Value.FieldType, entry.Value.Value))
-                RestoreField(typeof(Settings), entry.Key, entry.Value.FieldType, entry.Value.Value);
+            RestoreField(field, value);
         }
     }
 
@@ -104,18 +103,15 @@ public abstract class StateIsolationTestBase
                 }
             }
         }
-        _stateSnapshot[fieldName] = (fieldType, snapshotValue);
+        _stateSnapshot[field] = snapshotValue;
     }
 
     /// <summary>
     ///     Restores a static field to its snapshotted value.
-    ///     Returns true if the field was restored, false if it doesn't exist on the target type.
     /// </summary>
-    private static bool RestoreField(Type type, string fieldName, Type fieldType, object? snapshotValue)
+    private static void RestoreField(FieldInfo field, object? snapshotValue)
     {
-        var field = type.GetField(fieldName, BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
-        if (field == null) return false;
-
+        var fieldType = field.FieldType;
         if (snapshotValue is ConditionalWeakTable<Apparel, ApparelCache> cache)
         {
             // .NET does not allow reassigning the static readonly cache after initialization.
@@ -138,7 +134,5 @@ public abstract class StateIsolationTestBase
         {
             field.SetValue(null, snapshotValue);
         }
-
-        return true;
     }
 }
