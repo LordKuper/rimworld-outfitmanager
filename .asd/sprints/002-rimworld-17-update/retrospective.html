@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+responsibility:
+  owns: html shell wrap for all asd user-facing html docs
+  excludes: doc content, doc-specific structure
+  delegates_to: fragment templates (t_prd, t_adr, t_ux-spec, t_concept, t_stack, t_design-system, t_accessibility, t_retrospective)
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="ASD workflow">
+  <meta name="doc-type" content="Retrospective">
+  <meta name="subsystem" content="sprint">
+  <meta name="sprint-id" content="002-rimworld-17-update">
+  <meta name="status" content="final">
+  <meta name="updated" content="2026-12-13">
+  <meta name="responsibility" content="sprint retrospective">
+  <meta name="provenance" content="original">
+  <meta name="source" content="">
+  <title>Sprint 002 — Retrospective</title>
+  <link rel="stylesheet" href="design/mockups/html-assets/tokens.css" data-asd-asset="tokens">
+  <link rel="stylesheet" href="design/mockups/html-assets/styles.css" data-asd-asset="styles">
+
+</head>
+<body>
+  <div class="layout">
+    <nav class="toc" aria-label="Table of contents"><p class="toc-title">Contents</p><ol><li><a href="#outcome">Outcome</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#actions">Actions</a></li><li><a href="#systemic-proposals">Systemic proposals</a></li><li><a href="#duration">Duration</a></li></ol></nav>
+    <div class="content">
+      <header>
+        <div class="badges">
+          <span>Retrospective</span>
+          <span>sprint</span>
+          <span class="status-final">final</span>
+        </div>
+        <h1>Sprint 002 — Retrospective</h1>
+        <div class="stats">2 friction entries · 1 systemic proposal</div>
+      </header>
+      <main><section id="outcome" class="hero"><h2>Outcome</h2><p class="lede">Two workflow friction entries analysed; one framework action and one systemic proposal.</p></section>
+<section id="analysis"><h2>Analysis</h2><table><thead><tr><th>Entry</th><th>Root cause</th><th>Scope</th></tr></thead><tbody><tr id="F-1"><td>F-1</td><td>The read-only scout was not given a usable file-read capability in this host.</td><td>asd</td></tr><tr id="F-2"><td>F-2</td><td>The host blocked the scratch-file removal; no more specific reason was provided.</td><td>consumer</td></tr></tbody></table></section>
+<section id="actions"><h2>Actions</h2><table><thead><tr><th>Addresses</th><th>Guardrail</th><th>Acts on</th><th>Home</th></tr></thead><tbody><tr id="A-1"><td><a href="#F-1">F-1</a></td><td>Ensure read-only scout dispatches have a supported file-reading tool on the active provider.</td><td>asd</td><td>upstream ASD: .asd/rules/providers.md</td></tr><tr id="A-2"><td><a href="#F-2">F-2</a></td><td>covered by: host policy requires a user-mediated recovery rather than bypassing a denied action.</td><td>consumer</td><td>host policy</td></tr></tbody></table></section>
+<section id="systemic-proposals"><h2>Systemic proposals</h2><table><thead><tr><th>Guardrail</th><th>Acts on</th><th>Home</th><th>Expected saving</th></tr></thead><tbody><tr id="P-1"><td>Retain a reusable isolated game scenario for future compatibility checks.</td><td>consumer</td><td>.asd/project/custom-coding-rules.md</td><td>Potentially up to 284 s of this run's excess setup time, subject to future validation.</td></tr></tbody></table></section>
+<section id="duration"><h2>Duration</h2><h3>Summary</h3><table><thead><tr><th>Measure</th><th>Key</th><th>Time</th></tr></thead><tbody><tr><td>Wall</td><td>—</td><td>17791 s</td></tr><tr><td>Machine</td><td>—</td><td>3585 s</td></tr><tr><td>User wait</td><td>—</td><td>7489 s</td></tr><tr><td>Unaccounted</td><td>—</td><td>6717 s</td></tr><tr><td>by_phase</td><td>scope</td><td>1960 s</td></tr><tr><td>by_phase</td><td>audit</td><td>116 s</td></tr><tr><td>by_phase</td><td>plan</td><td>237 s</td></tr><tr><td>by_phase</td><td>impl</td><td>7877 s</td></tr><tr><td>by_phase</td><td>impl-test</td><td>147 s</td></tr><tr><td>by_phase</td><td>impl-review</td><td>560 s</td></tr><tr><td>by_phase</td><td>design-promote</td><td>74 s</td></tr><tr><td>by_phase</td><td>cleanup</td><td>103 s</td></tr><tr><td>by_kind</td><td>dispatch</td><td>3354 s</td></tr><tr><td>by_kind</td><td>user-wait</td><td>7489 s</td></tr><tr><td>by_kind</td><td>phase</td><td>11074 s</td></tr><tr><td>by_kind</td><td>suite</td><td>394 s</td></tr><tr><td>by_kind</td><td>review-iteration</td><td>546 s</td></tr><tr><td>agent / tier / model</td><td>asd-researcher / standard / sol</td><td>401 s</td></tr><tr><td>agent / tier / model</td><td>asd-scout / standard / luna</td><td>39 s</td></tr><tr><td>agent / tier / model</td><td>asd-advisor / standard / astra</td><td>149 s</td></tr><tr><td>agent / tier / model</td><td>asd-tester / standard / sol</td><td>1666 s</td></tr><tr><td>agent / tier / model</td><td>asd-dev-escalated / escalated / sol</td><td>774 s</td></tr><tr><td>agent / tier / model</td><td>asd-reviewer-combined / standard / sol</td><td>135 s</td></tr><tr><td>agent / tier / model</td><td>asd-tester-runner / runner / luna</td><td>190 s</td></tr><tr><td>rework</td><td>reentries (4)</td><td>7234 s</td></tr><tr><td>rework</td><td>iterations (0)</td><td>0 s</td></tr><tr><td>rework</td><td>interrupted (12)</td><td>1599 s</td></tr></tbody></table><h3>Slow set</h3><table><thead><tr><th>Operation</th><th>Duration</th><th>Excess</th><th>Cause</th><th>Row</th></tr></thead><tbody><tr><td>child gameplay verification</td><td>386 s</td><td>284 s</td><td>Creating and validating isolated game scenario.</td><td><a href="#P-1">P-1</a></td></tr><tr><td>Task 2</td><td>353 s</td><td>252 s</td><td>Version migration, investigation or dependency verification.</td><td>—</td></tr><tr><td>early impacted tests</td><td>218 s</td><td>116 s</td><td>Version migration, investigation or dependency verification.</td><td>—</td></tr><tr><td>Task 3</td><td>213 s</td><td>112 s</td><td>Version migration, investigation or dependency verification.</td><td>—</td></tr><tr><td>Task 4</td><td>207 s</td><td>105 s</td><td>Version migration, investigation or dependency verification.</td><td>—</td></tr></tbody></table><h3>User waits</h3><table><thead><tr><th>Wait</th><th>Duration</th><th>Avoidable</th><th>Cause</th><th>Row</th></tr></thead><tbody><tr><td>approach choice</td><td>1622 s</td><td>No</td><td>Explicit user decision or scope amendment.</td><td>—</td></tr><tr><td>scope acceptance</td><td>86 s</td><td>No</td><td>Explicit user decision or scope amendment.</td><td>—</td></tr><tr><td>scope amendment</td><td>5780 s</td><td>No</td><td>Explicit user decision or scope amendment.</td><td>—</td></tr></tbody></table></section></main>
+      <footer>by ASD workflow | 2026-12-13 | sprint 002-rimworld-17-update</footer>
+    </div>
+  </div>
+</body>
+</html>
