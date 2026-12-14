@@ -23,6 +23,11 @@ The conventions below are the shared LordKuper RimWorld-mod house standard (same
 
 - ModId / Harmony id / `About` packageId is `LordKuper.OutfitManager`. Use the `OutfitManagerMod.ModId` constant, never a bare string literal.
 
+## Mod versioning
+
+- The mod version uses `<X.Y>.<A>.<B>`. `<X.Y>` always matches the current supported RimWorld version (for example, `1.7` for RimWorld 1.7); `<A>` is the mod's major version and `<B>` its minor version.
+- Every sprint changes the mod version. Increment the mod's major version when the sprint adds or removes user-facing features. If the sprint only fixes bugs or makes small changes without changing the feature set, increment the mod's minor version.
+
 ## Core behaviour
 
 - The mod's reason to exist is the Harmony transpiler on `JobGiver_OptimizeApparel.ApparelScoreRaw` (`Source/Patches/JobGiverPatch.cs`), which injects `ApparelScoring.GetPawnApparelWorkScore` into vanilla apparel scoring. This patch and the scoring it adds are the integration surface — treat both with care (see `custom-design-rules.md`).
